@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <title>کوییز کتاب</title>
+    <title>سیزده‌خوان</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
@@ -72,6 +72,11 @@
       }
       .masthead h1 { font-size: 2.4rem; font-weight: 900; margin: 0.35rem 0 0.15rem; letter-spacing: -0.01em; }
       .masthead p { margin: 0; color: var(--ink-soft); font-size: 1rem; }
+      .masthead .logo { width: 5.5rem; height: 5.5rem; border-radius: 1.25rem; box-shadow: var(--shadow); display: block; margin: 0 auto 0.4rem; }
+      .best { margin-top: 0.6rem; font-size: 0.92rem; color: var(--ink-soft); font-weight: 700; }
+      .best b { color: var(--gold); }
+      .credit { text-align: center; margin-top: 2.2rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 0.88rem; }
+      .credit a { color: var(--gold); text-decoration: none; font-weight: 700; }
       .bank-count {
         display: inline-block; margin-top: 0.9rem; background: var(--gold-soft); color: var(--ink);
         border: 1px solid var(--line); border-radius: 999px; padding: 0.3rem 1rem; font-weight: 700; font-size: 0.92rem;
@@ -187,10 +192,11 @@
   <body>
     <div class="wrap">
       <header class="masthead">
-        <div class="rule">❦</div>
-        <h1>کوییز کتاب</h1>
+        <img class="logo" src="logo.png" alt="سیزده‌خوان" />
+        <h1>سیزده‌خوان</h1>
         <p>آزمون ادبیات؛ به سبک کوییز ربات کوتار پرو</p>
         <div class="bank-count">بانک سؤال: <b id="bankCount">…</b> سؤال</div>
+        <div class="best hidden" id="bestLine">بهترین نمره‌ت: <b id="bestPct">…</b></div>
       </header>
 
       <!-- ===== Start screen ===== -->
@@ -284,6 +290,8 @@
 
         <p class="quote">«همیشه بهشت را به‌صورت کتابخانه‌ای تصور کرده‌ام.» <b>— خورخه لوئیس بورخس</b></p>
       </section>
+
+      <footer class="credit">سازنده: <a href="https://instagram.com/armin13amiri" target="_blank" rel="noopener">instagram.com/armin13amiri</a></footer>
     </div>
 
     <script>
@@ -601,6 +609,19 @@
     var FULL_POOL = buildPool("all");
     document.getElementById("bankCount").textContent = fa(FULL_POOL.length);
 
+    /* بهترین نمره، ذخیره در گوشی */
+    var bestLine = document.getElementById("bestLine");
+    function loadBest() {
+      try {
+        var b = JSON.parse(localStorage.getItem("sizdahkhan-best") || "null");
+        if (b && b.pct > 0) {
+          document.getElementById("bestPct").textContent = fa(b.pct) + "٪";
+          bestLine.classList.remove("hidden");
+        }
+      } catch (e) {}
+    }
+    loadBest();
+
     /* ================= وضعیت بازی ================= */
     var state = {
       mode: "all", len: 20,
@@ -714,6 +735,10 @@
       var total = state.history.length;
       var right = state.score, wrong = total - right;
       var pct = total ? Math.round(right / total * 100) : 0;
+      try {
+        var prev = JSON.parse(localStorage.getItem("sizdahkhan-best") || "null");
+        if (!prev || pct > prev.pct) localStorage.setItem("sizdahkhan-best", JSON.stringify({ pct: pct, right: right, total: total }));
+      } catch (e) {}
       $("pctNum").textContent = fa(pct) + "٪";
       var circ = 414.7;
       $("ringFg").style.strokeDashoffset = String(circ * (1 - pct / 100));
