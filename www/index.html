@@ -11,37 +11,37 @@
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
     <style>
       :root {
-        --bg: #f4efe4;
-        --bg-deep: #ece4d0;
-        --surface: #fffdf7;
-        --surface-2: #f8f2e3;
-        --ink: #22301f;
-        --ink-soft: #55604e;
-        --line: #ddd2b8;
-        --accent: #1e5c40;
+        --bg: #f7f1e6;
+        --bg-deep: #f1e4c8;
+        --surface: #fffaf1;
+        --surface-2: #fbf4e3;
+        --ink: #2b1d16;
+        --ink-soft: #8a7a6c;
+        --line: #eadfcc;
+        --accent: #6e1a2f;
         --accent-ink: #ffffff;
-        --gold: #b07d2b;
-        --gold-soft: #f3e5c3;
+        --gold: #b8923e;
+        --gold-soft: #f6e2a8;
         --good: #1e7a46;
         --good-bg: #e2f2e4;
         --bad: #b3352b;
         --bad-bg: #f9e3e0;
-        --shadow: 0 10px 30px rgba(60, 48, 20, 0.12);
+        --shadow: 0 10px 30px rgba(80, 40, 20, 0.10);
         color-scheme: light;
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg: #141a15;
-          --bg-deep: #0f130f;
-          --surface: #1e2620;
-          --surface-2: #242e26;
-          --ink: #ece7d8;
-          --ink-soft: #a9b2a2;
-          --line: #39443a;
-          --accent: #7cc79b;
-          --accent-ink: #10231a;
-          --gold: #d9a94f;
-          --gold-soft: #3a3220;
+          --bg: #1a1210;
+          --bg-deep: #140e0c;
+          --surface: #241a15;
+          --surface-2: #2c201a;
+          --ink: #f7f1e6;
+          --ink-soft: #b8a894;
+          --line: #4a3530;
+          --accent: #d9a0a8;
+          --accent-ink: #2b0f16;
+          --gold: #d9b45f;
+          --gold-soft: #3a2c1e;
           --good: #6fce93;
           --good-bg: #1d3a28;
           --bad: #f08a80;
@@ -65,16 +65,41 @@
       .wrap { max-width: 44rem; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
 
       /* ---------- Header ---------- */
-      .masthead { text-align: center; padding: 1.5rem 0 0.5rem; }
-      .masthead .rule { display: flex; align-items: center; gap: 0.75rem; justify-content: center; color: var(--gold); }
-      .masthead .rule::before, .masthead .rule::after {
-        content: ""; height: 1px; width: 3.5rem; background: var(--gold); opacity: 0.55;
+      /* ---------- Home / hero ---------- */
+      .hero {
+        background: linear-gradient(160deg, #6e1a2f 0%, #4a0f1f 100%);
+        color: #fffaf1; text-align: center; border-radius: 18px;
+        padding: 1.6rem 1.2rem 1.3rem; box-shadow: var(--shadow);
       }
-      .masthead h1 { font-size: 2.4rem; font-weight: 900; margin: 0.35rem 0 0.15rem; letter-spacing: -0.01em; }
-      .masthead p { margin: 0; color: var(--ink-soft); font-size: 1rem; }
-      .masthead .logo { width: 5.5rem; height: 5.5rem; border-radius: 1.25rem; box-shadow: var(--shadow); display: block; margin: 0 auto 0.4rem; }
-      .best { margin-top: 0.6rem; font-size: 0.92rem; color: var(--ink-soft); font-weight: 700; }
-      .best b { color: var(--gold); }
+      .hero .logo { width: 6.5rem; height: 6.5rem; border-radius: 1.4rem; display: block; margin: 0 auto 0.6rem; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); }
+      .hero h1 { font-size: 2.5rem; font-weight: 900; margin: 0; letter-spacing: -0.01em; color: #fff; }
+      .hero p { margin: 0.2rem 0 0; color: #f6e2a8; font-size: 1rem; }
+      .hero .bank-count { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.25); color: #fffaf1; }
+      .hero .bank-count b { color: #f6e2a8; }
+      .hero .best { margin-top: 0.6rem; font-size: 0.92rem; color: #f6e2a8; font-weight: 700; }
+      .hero .best b { color: #fff; }
+      .menu { display: grid; gap: 0.7rem; margin-top: 1.1rem; }
+      .menu-btn {
+        display: flex; align-items: center; gap: 0.8rem; width: 100%; text-align: right;
+        background: var(--surface); border: 1.5px solid var(--line); border-radius: 14px;
+        padding: 0.9rem 1.1rem; font-size: 1.1rem; font-weight: 800; color: var(--ink);
+        box-shadow: var(--shadow);
+      }
+      .menu-btn .ico { flex: none; font-size: 1.5rem; }
+      .menu-btn small { display: block; font-size: 0.88rem; font-weight: 600; color: var(--ink-soft); }
+      .menu-btn .chev { margin-inline-start: auto; color: var(--gold); font-weight: 900; }
+      .menu-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+      .menu-btn.primary small { color: rgba(255, 255, 255, 0.8); }
+      .menu-btn.primary .chev { color: #f6e2a8; }
+      .back-btn { background: transparent; border: none; color: var(--accent); font-weight: 800; font-size: 1rem; padding: 0.2rem 0; margin-bottom: 0.6rem; }
+      .rec-row { display: flex; justify-content: space-between; gap: 1rem; padding: 0.7rem 0.2rem; border-bottom: 1px solid var(--line); font-weight: 700; }
+      .rec-row:last-child { border-bottom: none; }
+      .rec-row span:last-child { color: var(--gold); font-weight: 900; }
+      .contact-card { display: flex; align-items: center; gap: 0.9rem; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 0.9rem 1rem; margin-top: 0.7rem; text-decoration: none; color: var(--ink); }
+      .contact-card .ico { font-size: 1.6rem; flex: none; }
+      .contact-card b { display: block; font-size: 1.05rem; }
+      .contact-card small { color: var(--ink-soft); font-weight: 600; }
+      .contact-card .handle { margin-inline-start: auto; color: var(--gold); font-weight: 800; font-size: 0.92rem; direction: ltr; }
       .credit { text-align: center; margin-top: 2.2rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 0.88rem; }
       .credit a { color: var(--gold); text-decoration: none; font-weight: 700; }
       .bank-count {
@@ -191,16 +216,26 @@
   </head>
   <body>
     <div class="wrap">
-      <header class="masthead">
-        <img class="logo" src="logo.png" alt="سیزده‌خوان" />
-        <h1>سیزده‌خوان</h1>
-        <p>آزمون ادبیات؛ به سبک کوییز ربات کوتار پرو</p>
-        <div class="bank-count">بانک سؤال: <b id="bankCount">…</b> سؤال</div>
-        <div class="best hidden" id="bestLine">بهترین نمره‌ت: <b id="bestPct">…</b></div>
-      </header>
+      <!-- ===== Home screen ===== -->
+      <section id="homePanel">
+        <div class="hero">
+          <img class="logo" src="logo.png" alt="سیزده‌خوان" />
+          <h1>سیزده‌خوان</h1>
+          <p>آزمون ادبیات؛ ۹۴۶ سؤال از دنیای کتاب‌ها</p>
+          <div class="bank-count">بانک سؤال: <b id="bankCount">…</b> سؤال</div>
+          <div class="best hidden" id="bestLine">بهترین نمره‌ت: <b id="bestPct">…</b></div>
+        </div>
+        <div class="menu">
+          <button class="menu-btn primary" id="goQuizBtn" type="button"><span class="ico">🎮</span><span>شروع کوییز<small>نوع سؤال و تعدادش رو انتخاب کن</small></span><span class="chev">‹</span></button>
+          <button class="menu-btn" id="goRecordsBtn" type="button"><span class="ico">🏆</span><span>رکورد من<small>بهترین نمره و دورهای بازی‌شده</small></span><span class="chev">‹</span></button>
+          <button class="menu-btn" id="goHowtoBtn" type="button"><span class="ico">📖</span><span>چطور بازی کنم؟<small>قوانین بازی در یک نگاه</small></span><span class="chev">‹</span></button>
+          <button class="menu-btn" id="goContactBtn" type="button"><span class="ico">📬</span><span>ارتباط با ما<small>اینستاگرام و ربات کوتار پرو</small></span><span class="chev">‹</span></button>
+        </div>
+      </section>
 
-      <!-- ===== Start screen ===== -->
-      <section class="panel" id="startPanel">
+      <!-- ===== Quiz setup ===== -->
+      <section class="panel hidden" id="startPanel">
+        <button class="back-btn" type="button" data-back="home">› برگرد به خانه</button>
         <h2>شروع بازی</h2>
         <p class="hint">نوع سؤال و تعدادش را انتخاب کن. سؤال‌ها در هر دور بدون تکرار می‌آیند و تا وقتی به سؤال جواب ندهی، دکمه‌ی سؤال بعدی قفل می‌ماند؛ درست مثل ربات.</p>
 
@@ -224,11 +259,35 @@
           <button class="btn" id="startBtn" type="button">شروع کوییز</button>
         </div>
 
+      </section>
+
+      <!-- ===== Records ===== -->
+      <section class="panel hidden" id="recordsPanel">
+        <button class="back-btn" type="button" data-back="home">› برگرد به خانه</button>
+        <h2>رکورد من</h2>
+        <p class="hint">رکوردها روی همین گوشی ذخیره می‌شوند.</p>
+        <div id="recordsBody"></div>
+      </section>
+
+      <!-- ===== How to play ===== -->
+      <section class="panel hidden" id="howtoPanel">
+        <button class="back-btn" type="button" data-back="home">› برگرد به خانه</button>
+        <h2>چطور بازی کنم؟</h2>
         <ul class="howto">
           <li>هر سؤال چهار گزینه دارد و فقط یکی درست است.</li>
           <li>جواب درست همان لحظه مشخص می‌شود و امتیازت همان‌جا ثبت می‌شود.</li>
           <li>آخر هر دور، کارنامه‌ات را با نمره و مرور همه‌ی جواب‌ها می‌بینی.</li>
+          <li>سؤال‌ها در هر دور بدون تکرار می‌آیند؛ تا وقتی به سؤال جواب ندهی، دکمه‌ی سؤال بعدی قفل می‌ماند.</li>
         </ul>
+      </section>
+
+      <!-- ===== Contact ===== -->
+      <section class="panel hidden" id="contactPanel">
+        <button class="back-btn" type="button" data-back="home">› برگرد به خانه</button>
+        <h2>ارتباط با ما</h2>
+        <p class="hint">پیشنهاد، انتقاد یا سؤالی داری؟ از این راه‌ها در تماس باش.</p>
+        <a class="contact-card" href="https://instagram.com/armin13amiri" target="_blank" rel="noopener"><span class="ico">📸</span><span><b>اینستاگرام</b><small>سازنده‌ی سیزده‌خوان</small></span><span class="handle">armin13amiri</span></a>
+        <a class="contact-card" href="https://t.me/Cottard_Pro_bot" target="_blank" rel="noopener"><span class="ico">🤖</span><span><b>ربات کوتار پرو</b><small>ربات کتاب و کوییز در تلگرام</small></span><span class="handle">@Cottard_Pro_bot</span></a>
       </section>
 
       <!-- ===== Quiz screen ===== -->
@@ -622,6 +681,33 @@
     }
     loadBest();
 
+    function renderRecords() {
+      var body = $("recordsBody");
+      try {
+        var b = JSON.parse(localStorage.getItem("sizdahkhan-best") || "null");
+        if (!b || !(b.rounds > 0)) {
+          body.innerHTML = "<p class='hint'>هنوز دوری بازی نکرده‌ای؛ اولین دور رو شروع کن تا رکوردت اینجا بیاد.</p>";
+          return;
+        }
+        var rows = [
+          ["بهترین نمره", fa(b.pct || 0) + "٪"],
+          ["بهترین رکورد پیاپی", fa(b.bestStreak || 0) + " پاسخ درست"],
+          ["دورهای بازی‌شده", fa(b.rounds || 0)],
+          ["کل پاسخ‌های درست", fa(b.totalRight || 0)]
+        ];
+        body.innerHTML = rows.map(function (r) { return "<div class='rec-row'><span>" + r[0] + "</span><span>" + r[1] + "</span></div>"; }).join("");
+      } catch (e) {
+        body.innerHTML = "<p class='hint'>رکوردی پیدا نشد.</p>";
+      }
+    }
+    $("goQuizBtn").addEventListener("click", function () { showPanel(startPanel); });
+    $("goRecordsBtn").addEventListener("click", function () { renderRecords(); showPanel(recordsPanel); });
+    $("goHowtoBtn").addEventListener("click", function () { showPanel(howtoPanel); });
+    $("goContactBtn").addEventListener("click", function () { showPanel(contactPanel); });
+    document.querySelectorAll("[data-back='home']").forEach(function (b) {
+      b.addEventListener("click", function () { showPanel(homePanel); });
+    });
+
     /* ================= وضعیت بازی ================= */
     var state = {
       mode: "all", len: 20,
@@ -631,6 +717,12 @@
 
     var $ = function (id) { return document.getElementById(id); };
     var startPanel = $("startPanel"), quizPanel = $("quizPanel"), endPanel = $("endPanel");
+    var homePanel = $("homePanel"), recordsPanel = $("recordsPanel"), howtoPanel = $("howtoPanel"), contactPanel = $("contactPanel");
+    function showPanel(p) {
+      [homePanel, startPanel, quizPanel, endPanel, recordsPanel, howtoPanel, contactPanel].forEach(function (x) { x.classList.add("hidden"); });
+      p.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
     var LETTERS = ["الف", "ب", "ج", "د"];
 
     function segWire(id, attr, cb) {
@@ -651,11 +743,8 @@
       var n = state.len === 0 ? pool.length : Math.min(state.len, pool.length);
       state.questions = pool.slice(0, n);
       state.idx = 0; state.score = 0; state.streak = 0; state.bestStreak = 0; state.history = [];
-      startPanel.classList.add("hidden");
-      endPanel.classList.add("hidden");
-      quizPanel.classList.remove("hidden");
+      showPanel(quizPanel);
       renderQuestion();
-      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function renderQuestion() {
@@ -730,14 +819,21 @@
 
     var SPINE_COLORS = ["#1e5c40", "#b07d2b", "#7a3b2e", "#31556e", "#5d4a7a", "#8a6d1f", "#405c2e", "#94425e", "#2e6e6a", "#a0522d"];
     function showReport() {
-      quizPanel.classList.add("hidden");
-      endPanel.classList.remove("hidden");
+      showPanel(endPanel);
       var total = state.history.length;
       var right = state.score, wrong = total - right;
       var pct = total ? Math.round(right / total * 100) : 0;
       try {
-        var prev = JSON.parse(localStorage.getItem("sizdahkhan-best") || "null");
-        if (!prev || pct > prev.pct) localStorage.setItem("sizdahkhan-best", JSON.stringify({ pct: pct, right: right, total: total }));
+        var prev = JSON.parse(localStorage.getItem("sizdahkhan-best") || "null") || {};
+        var rec = {
+          pct: Math.max(prev.pct || 0, pct),
+          right: (prev.pct || 0) > pct ? (prev.right || 0) : right,
+          total: (prev.pct || 0) > pct ? (prev.total || 0) : total,
+          bestStreak: Math.max(prev.bestStreak || 0, state.bestStreak),
+          rounds: (prev.rounds || 0) + 1,
+          totalRight: (prev.totalRight || 0) + right
+        };
+        localStorage.setItem("sizdahkhan-best", JSON.stringify(rec));
       } catch (e) {}
       $("pctNum").textContent = fa(pct) + "٪";
       var circ = 414.7;
@@ -802,18 +898,11 @@
     $("startBtn").addEventListener("click", startGame);
     $("nextBtn").addEventListener("click", nextStep);
     $("quitBtn").addEventListener("click", function () {
-      if (state.history.length === 0) {
-        quizPanel.classList.add("hidden");
-        startPanel.classList.remove("hidden");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } else { showReport(); }
+      if (state.history.length === 0) { showPanel(homePanel); }
+      else { showReport(); }
     });
     $("againBtn").addEventListener("click", startGame);
-    $("homeBtn").addEventListener("click", function () {
-      endPanel.classList.add("hidden");
-      startPanel.classList.remove("hidden");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
+    $("homeBtn").addEventListener("click", function () { showPanel(homePanel); });
     </script>
   </body>
 </html>
