@@ -724,6 +724,19 @@
       p.classList.remove("hidden");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
+
+    /* دکمه‌ی برگشت گوشی: از صفحه‌های داخلی اول به خانه برگرد، توی خانه خارج شو */
+    var capApp = (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) || null;
+    if (capApp && capApp.addListener) {
+      capApp.addListener("backButton", function () {
+        if (!homePanel.classList.contains("hidden")) { capApp.exitApp(); return; }
+        if (!quizPanel.classList.contains("hidden")) {
+          if (state.history.length === 0) { showPanel(homePanel); } else { showReport(); }
+          return;
+        }
+        showPanel(homePanel);
+      });
+    }
     var LETTERS = ["الف", "ب", "ج", "د"];
 
     function segWire(id, attr, cb) {
