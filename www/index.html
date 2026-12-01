@@ -100,8 +100,8 @@
       .contact-card b { display: block; font-size: 1.05rem; }
       .contact-card small { color: var(--ink-soft); font-weight: 600; }
       .contact-card .handle { margin-inline-start: auto; color: var(--gold); font-weight: 800; font-size: 0.92rem; direction: ltr; }
-      .credit { text-align: center; margin-top: 2.2rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 0.88rem; }
-      .credit a { color: var(--gold); text-decoration: none; font-weight: 700; }
+      .contact-card .logo-ico { width: 2rem; height: 2rem; flex: none; display: grid; place-items: center; }
+      .contact-card .logo-ico svg { width: 2rem; height: 2rem; display: block; }
       .bank-count {
         display: inline-block; margin-top: 0.9rem; background: var(--gold-soft); color: var(--ink);
         border: 1px solid var(--line); border-radius: 999px; padding: 0.3rem 1rem; font-weight: 700; font-size: 0.92rem;
@@ -278,6 +278,8 @@
           <li>جواب درست همان لحظه مشخص می‌شود و امتیازت همان‌جا ثبت می‌شود.</li>
           <li>آخر هر دور، کارنامه‌ات را با نمره و مرور همه‌ی جواب‌ها می‌بینی.</li>
           <li>سؤال‌ها در هر دور بدون تکرار می‌آیند؛ تا وقتی به سؤال جواب ندهی، دکمه‌ی سؤال بعدی قفل می‌ماند.</li>
+          <li>دو نوع سؤال داریم: کتاب ← نویسنده و شخصیت ← کتاب؛ موقع شروع می‌تونی یکی رو انتخاب کنی یا هر دو.</li>
+          <li>جواب‌های درستِ پشت سر هم، رکورد پیاپی‌ت رو می‌سازن؛ رکوردت تو «رکورد من» ذخیره میشه.</li>
         </ul>
       </section>
 
@@ -286,8 +288,8 @@
         <button class="back-btn" type="button" data-back="home">› برگرد به خانه</button>
         <h2>ارتباط با ما</h2>
         <p class="hint">پیشنهاد، انتقاد یا سؤالی داری؟ از این راه‌ها در تماس باش.</p>
-        <a class="contact-card" href="https://instagram.com/armin13amiri" target="_blank" rel="noopener"><span class="ico">📸</span><span><b>اینستاگرام</b><small>سازنده‌ی سیزده‌خوان</small></span><span class="handle">armin13amiri</span></a>
-        <a class="contact-card" href="https://t.me/Cottard_Pro_bot" target="_blank" rel="noopener"><span class="ico">🤖</span><span><b>ربات کوتار پرو</b><small>ربات کتاب و کوییز در تلگرام</small></span><span class="handle">@Cottard_Pro_bot</span></a>
+        <a class="contact-card" href="https://instagram.com/armin13amiri" target="_blank" rel="noopener"><span class="logo-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="igGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset="0.5" stop-color="#d62976"/><stop offset="1" stop-color="#962fbf"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke="url(#igGrad)"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" stroke="url(#igGrad)"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="url(#igGrad)"/></svg></span><span><b>اینستاگرام</b><small>سازنده‌ی سیزده‌خوان</small></span><span class="handle">armin13amiri</span></a>
+        <a class="contact-card" href="https://t.me/Cottard_Pro_bot" target="_blank" rel="noopener"><span class="logo-ico"><svg viewBox="0 0 24 24" fill="#229ED9" stroke="#229ED9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></span><span><b>ربات کوتار پرو</b><small>ربات کتاب و کوییز در تلگرام</small></span><span class="handle">@Cottard_Pro_bot</span></a>
       </section>
 
       <!-- ===== Quiz screen ===== -->
@@ -350,7 +352,6 @@
         <p class="quote">«همیشه بهشت را به‌صورت کتابخانه‌ای تصور کرده‌ام.» <b>— خورخه لوئیس بورخس</b></p>
       </section>
 
-      <footer class="credit">سازنده: <a href="https://instagram.com/armin13amiri" target="_blank" rel="noopener">instagram.com/armin13amiri</a><br />ربات کوتار پرو: <a href="https://t.me/Cottard_Pro_bot" target="_blank" rel="noopener">t.me/Cottard_Pro_bot</a></footer>
     </div>
 
     <script>
@@ -700,10 +701,10 @@
         body.innerHTML = "<p class='hint'>رکوردی پیدا نشد.</p>";
       }
     }
-    $("goQuizBtn").addEventListener("click", function () { showPanel(startPanel); });
-    $("goRecordsBtn").addEventListener("click", function () { renderRecords(); showPanel(recordsPanel); });
-    $("goHowtoBtn").addEventListener("click", function () { showPanel(howtoPanel); });
-    $("goContactBtn").addEventListener("click", function () { showPanel(contactPanel); });
+    document.getElementById("goQuizBtn").addEventListener("click", function () { showPanel(startPanel); });
+    document.getElementById("goRecordsBtn").addEventListener("click", function () { renderRecords(); showPanel(recordsPanel); });
+    document.getElementById("goHowtoBtn").addEventListener("click", function () { showPanel(howtoPanel); });
+    document.getElementById("goContactBtn").addEventListener("click", function () { showPanel(contactPanel); });
     document.querySelectorAll("[data-back='home']").forEach(function (b) {
       b.addEventListener("click", function () { showPanel(homePanel); });
     });
